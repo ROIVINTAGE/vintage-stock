@@ -6,7 +6,7 @@
 <header><div class="bar"><strong>RE:WEAR</strong>빈티지 재고 관리<button id="logout" hidden>로그아웃</button></div></header>
 <main><nav hidden style="display:none"><button>재고 목록</button><button>제품 등록</button><button>판매 완료</button></nav><p role="alert" id="notice"></p><div id="view"></div></main>
 <script>
-const URL_BASE='', KEY=''
+const URL_BASE='https://fkbzkauooawvcisejtvv.supabase.co', KEY='sb_publishable_0gDCuWGzK0J9XVKHhSIrBw_3wwLPykj'
 const $=s=>document.querySelector(s), view=$('#view'), nav=$('nav'), notice=$('#notice')
 let token='',items=[],page=0,demo=false,busy=false
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
