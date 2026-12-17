@@ -2,7 +2,22 @@
 <title>RE:WEAR · 재고 관리</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#193f35;font:15px system-ui,sans-serif}header{background:#123e33;color:white}main,.bar{max-width:1030px;margin:auto;padding:24px}.bar,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{justify-content:space-between}strong{font:900 24px Arial;letter-spacing:-1px;color:#dafa82}button,input,select{font:inherit;border:1px solid #d8ded7;background:white;color:inherit;padding:12px;border-radius:10px;min-width:0}button{cursor:pointer;font-weight:650}button:hover{filter:brightness(.94)}.primary,nav .active{background:#154c3e;color:white;border-color:transparent}header button,.lime{background:#dafa82;color:#123e33;border:none}section,article{background:white;padding:22px;border-radius:16px;margin:12px 0;border:1px solid #e2e6dd}nav button{flex:1}small,p,label{color:#587269;line-height:1.7}h1{letter-spacing:-1px;margin:28px 0 14px}.grow{flex:1;min-width:135px;overflow-wrap:anywhere}b{font-size:18px}label{display:block;margin:12px 0}label input,label select{display:block;width:100%;margin-top:4px}form{max-width:580px;margin:auto}#notice{color:#a13721;white-space:pre-line}.empty{text-align:center;padding:60px 10px}.tag{background:#edf3e6;padding:8px;border-radius:8px;font-size:13px}.stats{background:#194d40;color:white;justify-content:space-between}.stats b{color:#dbfa87;font-size:25px}@media(max-width:620px){main,.bar{padding:16px}button,input,select{font-size:16px}nav{gap:5px}nav button{padding:12px 2px}article .grow{flex-basis:100%}article,section{padding:16px}.stats b{font-size:20px}}
-.thumb{width:80px;height:94px;border-radius:10px;object-fit:contain;background:#f1f3ee;display:grid;place-items:center;color:#869b91;flex:none}.photo .thumb{width:100px;height:122px}.photo input{padding:6px;font-size:14px}.photo button{font-size:13px;padding:6px}article .tag{padding:3px 6px;margin-right:6px}@media(max-width:620px){article .grow{flex:1 1 calc(100% - 100px);min-width:0}article.row{gap:10px}article button{padding:10px;font-size:14px}article>b{margin-right:auto}.photo .thumb{width:74px;height:94px}}.keep{display:flex;align-items:center;gap:9px;font-weight:600;margin-bottom:2px}.keep input{margin:0;width:20px;height:20px;accent-color:#154c3e}.photo{background:#f3f6ef;border:1px dashed #94ad97;padding:14px;border-radius:14px}.upload{position:relative;background:#154c3e;color:white;text-align:center;border-radius:10px;padding:12px;font-weight:bold;overflow:hidden;margin:8px 0;cursor:pointer}.upload:focus-within{outline:3px solid #83b167}.upload input{position:absolute;inset:0;height:100%;width:100%;margin:0;opacity:0;cursor:pointer}.photo #removePhoto{margin-top:6px}@media(max-width:480px){.photo .grow{min-width:110px}}#listing{max-width:none;display:grid;grid-template-columns:1fr 1.2fr;gap:16px;align-items:start}#listing>*{min-width:0}#listing section{margin:0 0 14px}#listing h2{font-size:19px;margin:0 0 14px}#listing h3{font-size:15px;margin:18px 0 10px}#listing label{font-weight:600;margin:8px 0}#listing input,#listing select,textarea{font:400 16px system-ui;width:100%;box-sizing:border-box}textarea{display:block;padding:12px;border:1px solid #d8ded7;border-radius:10px;margin-top:5px;color:inherit;resize:vertical}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.pair>*{min-width:0}.wide{grid-column:1/-1}#colors{display:flex;gap:5px;flex-wrap:wrap}#colors button{padding:6px;font-size:13px}#colors button:before{content:'';display:inline-block;width:13px;height:13px;background:var(--swatch);border-radius:50%;margin-right:4px;vertical-align:middle;border:1px solid #0002}#colors [aria-pressed=true]{outline:2px solid #154c3e;background:#edf6da}#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px;margin-top:16px}#gallery img{width:100%;height:132px;object-fit:contain;background:#eef0eb;border-radius:10px}#gallery button{width:33%;padding:4px;font-size:19px}#gallery>div{position:relative}#gallery small{position:absolute;left:3px;top:4px;background:#154c3e;color:white;padding:1px 7px;border-radius:6px;pointer-events:none}.foot{position:sticky;bottom:0;padding:12px;background:#f5f5eff5;z-index:2}#listing .upload input{margin:0}#net{background:#eff6e4;padding:12px;border-radius:10px}button:disabled{opacity:.5}@media(max-width:750px){#listing{display:block}#listing .wide{margin-bottom:12px}#listing section{padding:15px}.pair{gap:0 8px}.foot{padding:10px 0}}button.danger{color:#ae2323;background:#fff5f5;border:1px solid #e6baba}button.danger:hover{background:#ffdddd}</style>
+.thumb{width:80px;height:94px;border-radius:10px;object-fit:contain;background:#f1f3ee;display:grid;place-items:center;color:#869b91;flex:none}.photo .thumb{width:100px;height:122px}.photo input{padding:6px;font-size:14px}.photo button{font-size:13px;padding:6px}article .tag{padding:3px 6px;margin-right:6px}@media(max-width:620px){article .grow{flex:1 1 calc(100% - 100px);min-width:0}article.row{gap:10px}article button{padding:10px;font-size:14px}article>b{margin-right:auto}.photo .thumb{width:74px;height:94px}}.keep{display:flex;align-items:center;gap:9px;font-weight:600;margin-bottom:2px}.keep input{margin:0;width:20px;height:20px;accent-color:#154c3e}.photo{background:#f3f6ef;border:1px dashed #94ad97;padding:14px;border-radius:14px}.upload{position:relative;background:#154c3e;color:white;text-align:center;border-radius:10px;padding:12px;font-weight:bold;overflow:hidden;margin:8px 0;cursor:pointer}.upload:focus-within{outline:3px solid #83b167}.upload input{position:absolute;inset:0;height:100%;width:100%;margin:0;opacity:0;cursor:pointer}.photo #removePhoto{margin-top:6px}@media(max-width:480px){.photo .grow{min-width:110px}}#listing{max-width:none;display:grid;grid-template-columns:1fr 1.2fr;gap:16px;align-items:start}#listing>*{min-width:0}#listing section{margin:0 0 14px}#listing h2{font-size:19px;margin:0 0 14px}#listing h3{font-size:15px;margin:18px 0 10px}#listing label{font-weight:600;margin:8px 0}#listing input,#listing select,textarea{font:400 16px system-ui;width:100%;box-sizing:border-box}textarea{display:block;padding:12px;border:1px solid #d8ded7;border-radius:10px;margin-top:5px;color:inherit;resize:vertical}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.pair>*{min-width:0}.wide{grid-column:1/-1}#colors{display:flex;gap:5px;flex-wrap:wrap}#colors button{padding:6px;font-size:13px}#colors button:before{content:'';display:inline-block;width:13px;height:13px;background:var(--swatch);border-radius:50%;margin-right:4px;vertical-align:middle;border:1px solid #0002}#colors [aria-pressed=true]{outline:2px solid #154c3e;background:#edf6da}#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px;margin-top:16px}#gallery img{width:100%;height:132px;object-fit:contain;background:#eef0eb;border-radius:10px}#gallery button{width:33%;padding:4px;font-size:19px}#gallery>div{position:relative}#gallery small{position:absolute;left:3px;top:4px;background:#154c3e;color:white;padding:1px 7px;border-radius:6px;pointer-events:none}.foot{position:sticky;bottom:0;padding:12px;background:#f5f5eff5;z-index:2}#listing .upload input{margin:0}#net{background:#eff6e4;padding:12px;border-radius:10px}button:disabled{opacity:.5}@media(max-width:750px){#listing{display:block}#listing .wide{margin-bottom:12px}#listing section{padding:15px}.pair{gap:0 8px}.foot{padding:10px 0}}button.danger{color:#ae2323;background:#fff5f5;border:1px solid #e6baba}button.danger:hover{background:#ffdddd}
+.productLink{color:inherit;font-weight:750;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.productLink:hover{color:#13775c}
+.product{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.15fr);gap:28px;overflow-wrap:anywhere;margin-top:16px}
+.product h1{margin:8px 0 12px;font-size:25px;line-height:1.35}
+.product strong{font-size:22px}
+.product h2{border-top:1px solid #dfe5df;padding-top:16px;margin-top:22px;font-size:17px}
+.product .copy{white-space:pre-wrap;line-height:1.75}
+#hero{background:#f3f4f0;border-radius:14px;text-align:center}
+#hero img{width:100%;height:min(65vh,560px);object-fit:contain;display:block}
+#strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#strip button{padding:2px;border:2px solid transparent;background:white;border-radius:9px}
+#strip button[aria-pressed=true]{border-color:#185344}
+#strip img{width:48px;height:56px;display:block;object-fit:cover;border-radius:5px}
+@media(max-width:700px){.product{grid-template-columns:minmax(0,1fr);gap:16px}#hero img{height:45vh}}
+</style>
 <header><div class="bar"><strong>RE:WEAR</strong>빈티지 재고 관리<button id="logout" hidden>로그아웃</button></div></header>
 <main><nav hidden style="display:none"><button>재고 목록</button><button>제품 등록</button><button>판매 완료</button><button>휴지통</button></nav><p role="alert" id="notice"></p><div id="view"></div></main>
 <script>
@@ -28,7 +43,7 @@ let auth=path.startsWith('/auth');if(!auth)await renew();let r=await fetch(URL_B
 if(!auth&&r.status===401&&retry){await renew(true);return api(path,method,body,false)}
 if(!r.ok)throw Error(r.status===409?'이미 사용 중인 관리번호입니다.':auth?'로그인 정보를 확인하세요.':'저장소 연결과 권한을 확인하세요.')
 return r.json()}
-function login(){session=null;items=[];token='';demo=false;nav.style.display='none';$('#logout').hidden=true
+function login(){previousList=null;session=null;items=[];token='';demo=false;nav.style.display='none';$('#logout').hidden=true
 view.innerHTML='<section><form><h1>관리자 로그인</h1>'+(URL_BASE&&KEY?'<label>이메일<input type=email autocomplete=username required name=email></label><label>비밀번호<input type=password autocomplete=current-password required name=password></label><label class=keep><input type=checkbox id=keep checked> 자동 로그인 · 로그인 유지</label><small>공용 기기에서는 체크를 해제하세요.</small><br><br><button class=primary>로그인</button>':'<p>Supabase 연결 전입니다. 체험 데이터는 새로고침하면 사라집니다.</p>')+' <button type=button id=try>화면 체험</button></form></section>'
 $('#try').onclick=()=>{demo=true;items=['데님 트러커 재킷','코튼 스트라이프 셔츠','와이드 치노 팬츠'].map((title,i)=>({title,id:String(i),sku:'VT-00'+(i+1),category:['아우터','상의','하의'][i],size:['L','M','30'][i],price:45000+i*5000,location:'A-02',version:1,...(i===2?{sold:new Date(),amount:49000}:{})}));show(0)}
 $('form').onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target));run(async()=>{let keep=$('#keep').checked;let result=await api('/auth/v1/token?grant_type=password','POST',data);if(!keep)localStorage.removeItem(sessionKey);else sessionStorage.removeItem(sessionKey);storage=keep?localStorage:sessionStorage;remember(result);await start()})}}
@@ -36,7 +51,61 @@ const path='/rest/v1/garments',columns='id,created,sku,title,price,location,cate
 async function refresh(p){if(!demo){let all=[]
 while(true){let rows=await api(path+'?select='+columns+'&order=created.desc,id.desc&limit=100&offset='+all.length);if(!rows.length)break;all.push(...rows)}
 items=all}show(p)}
-function show(p,item){page=p;notice.textContent='';nav.hidden=false;nav.style.display='flex';$('#logout').hidden=false
+let previousList
+function detailRoute(){
+  if(!demo&&!session)return
+  const id=location.hash.slice(9)
+  if(!location.hash.startsWith('#product/')){
+    if(previousList){
+      const prev=previousList
+      previousList=null
+      show(prev.page)
+      $('#q').value=prev.query
+      $('select').value=prev.category
+      render()
+      document.getElementById('link-'+prev.id)?.focus({preventScroll:true})
+      window.scrollTo(0,prev.top)
+    }
+    return
+  }
+  const x=items.find(item=>String(item.id)===id)
+  if(!x){notice.textContent='목록에서 해당 제품을 찾을 수 없습니다.';return}
+  if(!previousList)previousList={page,query:$('#q')?.value||'',category:$('select')?.value||'',top:scrollY,id}
+  const m=x.listing||{}
+  const dims=Object.entries(m.measures||{}).map(([k,v])=>k+' '+v).join(' / ')
+  const meta=[x.category,m.sub,m.brand,x.size,m.condition,...(m.colors||[])].filter(v=>v&&v!=='선택').join(' · ')
+  view.innerHTML=`<button id=backList>← 목록으로</button>
+    <section class=product><div><div id=hero>사진 불러오는 중…</div><div id=strip></div></div>
+    <div><small>${esc(m.trash?.sku||x.sku)}</small><h1 tabindex="-1">${esc(x.title)}</h1>
+    <strong>${won(x.amount??x.price)}</strong><p>${esc(meta)}</p>
+    ${dims||m.other?'<h2>실측 (cm)</h2><p>'+esc(dims)+'<br>'+esc(m.other)+'</p>':''}
+    <h2>상품 설명</h2><div class=copy>${esc(m.description||'등록된 상품 설명이 없습니다.')}</div></div></section>`
+  $('#backList').onclick=()=>{if(history.state?.fromList)history.back();else{history.replaceState(null,'',location.pathname+location.search);detailRoute()}}
+  $('.product h1').focus({preventScroll:true})
+  window.scrollTo(0,0)
+  const hero=$('#hero'),strip=$('#strip')
+  async function load(){
+    const result=demo?x:(await api(path+'?select=photos&id=eq.'+encodeURIComponent(id)))[0]
+    if(!hero.isConnected)return
+    const photos=(result?.photos?.length?result.photos:[x.thumbnail]).filter(src=>src?.startsWith('data:image/jpeg;base64,'))
+    if(!photos.length){hero.textContent='등록된 사진이 없습니다.';return}
+    const main=new Image()
+    hero.replaceChildren(main)
+    function select(i){
+      main.src=photos[i];main.alt=x.title+' 사진 '+(i+1)
+      Array.from(strip.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+    }
+    if(photos.length>1)photos.forEach((src,i)=>{
+      const b=document.createElement('button'),img=new Image()
+      img.src=src;img.alt='사진 '+(i+1)+' 보기';b.append(img);b.onclick=()=>select(i);strip.append(b)
+    })
+    select(0)
+  }
+  load().catch(()=>{hero.textContent='사진을 불러오지 못했습니다.'})
+}
+window.addEventListener('popstate',detailRoute)
+
+function show(p,item){if(previousList){previousList=null;history.replaceState(null,"",location.pathname+location.search)}page=p;notice.textContent='';nav.hidden=false;nav.style.display='flex';$('#logout').hidden=false
 Array.from(nav.children).forEach((b,i)=>{b.className=i===p?'active':'';b.onclick=()=>run(()=>i===1?show(i):refresh(i))})
 view.innerHTML=demo?'<p>체험 모드 · 변경사항은 저장되지 않습니다.</p>':''
 if(p===1)return edit(item)
@@ -46,8 +115,10 @@ function render(){let q=$('#q').value.trim().toLowerCase(),c=$('select').value
 let rows=items.filter(x=>(x.listing?.trash ? page===3 : page!==3 && !!x.sold===!!page)&&(!c||x.category===c)&&[x.title,x.listing?.trash?.sku||x.sku,x.location,x.size,x.listing?.brand,x.listing?.tags,x.listing?.sub].join(' ').toLowerCase().includes(q))
 if(page===2)rows.sort((a,b)=>new Date(b.sold)-new Date(a.sold))
 $('.stats').innerHTML=page===3?'<span>삭제한 제품 '+rows.length+'건 · 복원하면 원래 목록으로 돌아갑니다.</span>':'<span>'+(page?'판매':'재고')+' <b>'+rows.reduce((s,x)=>s+Number(x.listing?.quantity||1),0)+'개</b></span><span>'+(page?'판매액':'예정가 합계')+' <b>'+won(rows.reduce((s,x)=>s+Number(x.amount??x.price),0))+'</b></span>'
-$('#list').innerHTML=rows.map((x,i)=>`<article class=row>${thumb(x.thumbnail)}<div class=grow><small><span class=tag>${esc(x.category)}</span>${esc(x.listing?.trash?.sku||x.sku)}</small><br><b>${esc(x.title)}</b><br><small>사이즈 ${esc(x.size||'미입력')} · ${page===3?'삭제일 '+new Date(x.listing.trash.at).toLocaleDateString('ko-KR'):page?new Date(x.sold).toLocaleDateString('ko-KR')+' 판매':esc(x.location||'위치 미지정')}</small><br><small>${esc(x.listing?.brand)} · ${esc(x.listing?.quantity||1)}개 · ${x.sold?esc(x.sold_via||"판매처 미기록"):"후르츠 "+esc(x.listing?.fruitState||"미등록")+" / 번개 "+esc(x.listing?.bunState||"미등록")}</small></div><b>${won(x.amount??x.price)}</b>${page?'':'<button data-edit="'+i+'">수정</button>'}${page===3?'<button class=lime data-undo="'+i+'">제품 복원</button>':'<button class=lime data-act="'+i+'">'+(page?'재고 복원':'판매 처리')+'</button><button class=danger data-trash="'+i+'">제품 삭제</button>'}</article>`).join('')||'<section class=empty>표시할 제품이 없습니다.</section>'
-$('#list').onclick=e=>{let {edit,act,trash,undo}=e.target.dataset;
+$('#list').innerHTML=rows.map((x,i)=>`<article class=row>${thumb(x.thumbnail)}<div class=grow><small><span class=tag>${esc(x.category)}</span>${esc(x.listing?.trash?.sku||x.sku)}</small><br><a class=productLink id="link-${esc(x.id)}" href="#product/${esc(x.id)}">${esc(x.title)}</a><br><small>사이즈 ${esc(x.size||'미입력')} · ${page===3?'삭제일 '+new Date(x.listing.trash.at).toLocaleDateString('ko-KR'):page?new Date(x.sold).toLocaleDateString('ko-KR')+' 판매':esc(x.location||'위치 미지정')}</small><br><small>${esc(x.listing?.brand)} · ${esc(x.listing?.quantity||1)}개 · ${x.sold?esc(x.sold_via||"판매처 미기록"):"후르츠 "+esc(x.listing?.fruitState||"미등록")+" / 번개 "+esc(x.listing?.bunState||"미등록")}</small></div><b>${won(x.amount??x.price)}</b>${page?'':'<button data-edit="'+i+'">수정</button>'}${page===3?'<button class=lime data-undo="'+i+'">제품 복원</button>':'<button class=lime data-act="'+i+'">'+(page?'재고 복원':'판매 처리')+'</button><button class=danger data-trash="'+i+'">제품 삭제</button>'}</article>`).join('')||'<section class=empty>표시할 제품이 없습니다.</section>'
+$('#list').onclick=e=>{const link=e.target.closest?.('.productLink')
+if(link&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();history.pushState({fromList:true},'',link.hash);detailRoute();return}
+let {edit,act,trash,undo}=e.target.dataset;
 if(trash!=null||undo!=null)return run(async()=>{
   const x=rows[trash??undo], listing={...x.listing}
   let sku=x.sku
@@ -108,7 +179,7 @@ $('#cancel').onclick=()=>show(0);draw();if(x){wait(true);try{let a=demo?x:(await
 f.onsubmit=e=>{e.preventDefault();if(loading)return;let data={},listing={};for(let [k,v] of new FormData(f)){if(baseFields.includes(k))data[k]=v.trim();else if(!k.startsWith('cm'))listing[k]=v.trim()}if(!data.sku||!data.title){notice.textContent='관리번호와 상품명을 확인하세요.';return}data.price=Number(data.price);listing.measures=dims();listing.colors=[...colors];data.listing=listing;data.photos=photos.slice();run(async()=>{wait(true);try{data.thumbnail=photos.length?await resizePhoto(await (await fetch(photos[0])).blob(),220):null;await save(x,data,0)}finally{if(f.isConnected){wait(false);window.scrollTo(0,0)}}})}}
 $('#logout').onclick=()=>{if(busy)return;let previous=token;if(demo){login();return}forget();if(previous)fetch(URL_BASE+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+previous}}).catch(()=>{})};
 window.addEventListener('storage',e=>{if(e.key===sessionKey&&storage===localStorage&&session&&!readSession()){session=null;login()}})
-let retryCount=0;window.addEventListener("online",()=>{if(session&&$("#retry"))start()});async function start(){notice.textContent="";storage=localStorage.getItem(sessionKey)?localStorage:sessionStorage;session=readSession();if(!session?.refresh){login();return}view.innerHTML='<section>로그인 상태 확인 중…</section>';try{await refresh(0)}catch(e){if(!session){notice.textContent=e.message;return}view.innerHTML='<section><h2>재고를 불러오지 못했습니다</h2><p>로그인 정보를 유지하고 있습니다. 연결을 확인해 주세요.</p><button class=primary id=retry>다시 연결</button></section>';$('#logout').hidden=false;$('#retry').onclick=()=>start();if(!retryCount++)setTimeout(()=>{if(session&&$('#retry'))start()},2500)}}
+let retryCount=0;window.addEventListener("online",()=>{if(session&&$("#retry"))start()});async function start(){notice.textContent="";storage=localStorage.getItem(sessionKey)?localStorage:sessionStorage;session=readSession();if(!session?.refresh){login();return}view.innerHTML='<section>로그인 상태 확인 중…</section>';try{await refresh(0);detailRoute()}catch(e){if(!session){notice.textContent=e.message;return}view.innerHTML='<section><h2>재고를 불러오지 못했습니다</h2><p>로그인 정보를 유지하고 있습니다. 연결을 확인해 주세요.</p><button class=primary id=retry>다시 연결</button></section>';$('#logout').hidden=false;$('#retry').onclick=()=>start();if(!retryCount++)setTimeout(()=>{if(session&&$('#retry'))start()},2500)}}
 start().catch(()=>login())
 setInterval(()=>{if(session&&!demo&&!busy&&document.visibilityState==='visible'&&session.until<Date.now()+90000)renew().catch(e=>{if(!session)notice.textContent=e.message})},45000)
 </script></html>
