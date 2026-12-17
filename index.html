@@ -40,10 +40,11 @@ if(page)rows.sort((a,b)=>new Date(b.sold)-new Date(a.sold))
 $('.stats').innerHTML='<span>'+(page?'판매':'재고')+' <b>'+rows.length+'벌</b></span><span>'+(page?'판매액':'예정가 합계')+' <b>'+won(rows.reduce((s,x)=>s+Number(x.amount??x.price),0))+'</b></span>'
 $('#list').innerHTML=rows.map((x,i)=>`<article class=row><span class=tag>${esc(x.category)}</span><div class=grow><small>${esc(x.sku)}</small><br><b>${esc(x.title)}</b><br><small>사이즈 ${esc(x.size||'미입력')} · ${page?new Date(x.sold).toLocaleDateString('ko-KR')+' 판매':esc(x.location||'위치 미지정')}</small></div><b>${won(x.amount??x.price)}</b>${page?'':'<button data-edit="'+i+'">수정</button>'}<button class=lime data-act="${i}">${page?'재고 복원':'판매 처리'}</button></article>`).join('')||'<section class=empty>표시할 제품이 없습니다.</section>'
 $('#list').onclick=e=>{let {edit,act}=e.target.dataset;if(edit!=null)return show(1,rows[edit]);if(act==null)return
-let x=rows[act],amount=null
-if(page){if(!confirm(x.title+' 제품을 재고로 복원할까요? 판매 기록이 지워집니다.'))return}
-else{let v=prompt('실제 판매가를 원 단위로 입력하세요',x.price);if(v===null)return;if(!/^\d{1,12}$/.test(v.trim()))return alert('숫자만 입력하세요.');amount=Number(v)}
-run(()=>save(x,{amount,sold:page?null:new Date().toISOString()},page?0:2))}}
+let x=rows[act],restore=page===2
+view.innerHTML=(demo?'<p>체험 모드 · 변경사항은 저장되지 않습니다.</p>':'')+'<section><form><h1>'+(restore?'재고 복원':'판매 처리')+'</h1><p>'+esc(x.sku)+' · '+esc(x.title)+'</p>'+(restore?'<p>판매 기록이 지워지고 재고 목록으로 돌아갑니다.</p>':'<label>실제 판매가 (원)<input name=amount type=number inputmode=numeric min=0 max=999999999999 required value="'+Number(x.price)+'"></label>')+'<button class=primary>'+(restore?'복원 확정':'판매 확정')+'</button> <button type=button id=cancel>취소</button></form></section>'
+$('#cancel').onclick=()=>show(page)
+$('form').onsubmit=e=>{e.preventDefault();let amount=restore?null:Number(new FormData(e.target).get('amount'));run(()=>save(x,{amount,sold:restore?null:new Date().toISOString()},restore?0:2))}
+}}
 async function save(x,data,p){if(x)data.version=x.version+1
 if(demo){if(items.some(y=>y!==x&&y.sku===data.sku))throw Error('중복 관리번호입니다.')
 if(x)Object.assign(x,data);else items.unshift({...data,id:Date.now(),version:1})}
