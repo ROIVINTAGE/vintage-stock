@@ -1,0 +1,57 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RE:WEAR · 재고 관리</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#193f35;font:15px system-ui,sans-serif}header{background:#123e33;color:white}main,.bar{max-width:1030px;margin:auto;padding:24px}.bar,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{justify-content:space-between}strong{font:900 24px Arial;letter-spacing:-1px;color:#dafa82}button,input,select{font:inherit;border:1px solid #d8ded7;background:white;color:inherit;padding:12px;border-radius:10px;min-width:0}button{cursor:pointer;font-weight:650}button:hover{filter:brightness(.94)}.primary,nav .active{background:#154c3e;color:white;border-color:transparent}header button,.lime{background:#dafa82;color:#123e33;border:none}section,article{background:white;padding:22px;border-radius:16px;margin:12px 0;border:1px solid #e2e6dd}nav button{flex:1}small,p,label{color:#587269;line-height:1.7}h1{letter-spacing:-1px;margin:28px 0 14px}.grow{flex:1;min-width:135px;overflow-wrap:anywhere}b{font-size:18px}label{display:block;margin:12px 0}label input,label select{display:block;width:100%;margin-top:4px}form{max-width:580px;margin:auto}#notice{color:#a13721;white-space:pre-line}.empty{text-align:center;padding:60px 10px}.tag{background:#edf3e6;padding:8px;border-radius:8px;font-size:13px}.stats{background:#194d40;color:white;justify-content:space-between}.stats b{color:#dbfa87;font-size:25px}@media(max-width:620px){main,.bar{padding:16px}button,input,select{font-size:16px}nav{gap:5px}nav button{padding:12px 2px}article .grow{flex-basis:100%}article,section{padding:16px}.stats b{font-size:20px}}
+</style>
+<header><div class="bar"><strong>RE:WEAR</strong>빈티지 재고 관리<button id="logout" hidden>로그아웃</button></div></header>
+<main><nav hidden style="display:none"><button>재고 목록</button><button>제품 등록</button><button>판매 완료</button></nav><p role="alert" id="notice"></p><div id="view"></div></main>
+<script>
+const URL_BASE='', KEY=''
+const $=s=>document.querySelector(s), view=$('#view'), nav=$('nav'), notice=$('#notice')
+let token='',items=[],page=0,demo=false,busy=false
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const won=n=>Number(n).toLocaleString('ko-KR')+'원'
+const categories=['상의','하의','아우터','원피스','신발','잡화','기타']
+const options=categories.map(c=>'<option>'+c+'</option>').join('')
+async function run(fn){if(busy)return;busy=true;notice.textContent=''
+try{await fn()}catch(e){notice.textContent=e.message}finally{busy=false}}
+async function api(path,method='GET',body){
+let r=await fetch(URL_BASE+path,{method,headers:{apikey:KEY,...(token?{Authorization:'Bearer '+token}:{}),'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(body)})
+if(r.status===401){login();throw Error('다시 로그인해 주세요.')}
+if(!r.ok)throw Error(r.status===409?'이미 사용 중인 관리번호입니다.':path.startsWith('/auth')?'로그인 정보를 확인하세요.':'저장소 연결과 권한을 확인하세요.')
+return r.json()}
+function login(){items=[];token='';demo=false;nav.style.display='none';$('#logout').hidden=true
+view.innerHTML='<section><form><h1>관리자 로그인</h1>'+(URL_BASE&&KEY?'<label>이메일<input type=email required name=email></label><label>비밀번호<input type=password required name=password></label><button class=primary>로그인</button>':'<p>Supabase 연결 전입니다. 체험 데이터는 새로고침하면 사라집니다.</p>')+' <button type=button id=try>화면 체험</button></form></section>'
+$('#try').onclick=()=>{demo=true;items=['데님 트러커 재킷','코튼 스트라이프 셔츠','와이드 치노 팬츠'].map((title,i)=>({title,id:String(i),sku:'VT-00'+(i+1),category:['아우터','상의','하의'][i],size:['L','M','30'][i],price:45000+i*5000,location:'A-02',version:1,...(i===2?{sold:new Date(),amount:49000}:{})}));show(0)}
+$('form').onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target));run(async()=>{token=(await api('/auth/v1/token?grant_type=password','POST',data)).access_token;await refresh(0)})}}
+const path='/rest/v1/garments'
+async function refresh(p){if(!demo){let all=[]
+while(true){let rows=await api(path+'?order=created.desc,id.desc&limit=500&offset='+all.length);if(!rows.length)break;all.push(...rows)}
+items=all}show(p)}
+function show(p,item){page=p;notice.textContent='';nav.hidden=false;nav.style.display='flex';$('#logout').hidden=false
+Array.from(nav.children).forEach((b,i)=>{b.className=i===p?'active':'';b.onclick=()=>run(()=>i===1?show(i):refresh(i))})
+view.innerHTML=demo?'<p>체험 모드 · 변경사항은 저장되지 않습니다.</p>':''
+if(p===1)return edit(item)
+view.innerHTML+='<h1>'+(p?'판매 완료':'재고 목록')+'</h1><section class="row stats"></section><div class=row><input class=grow id=q placeholder="제품명, 관리번호, 위치 검색" aria-label="검색"><select aria-label="분류"><option value="">전체 분류</option>'+options+'</select><button id=sync>새로고침</button></div><div id=list></div>'
+$('#sync').onclick=()=>run(()=>refresh(p));$('#q').oninput=render;$('select').onchange=render;render()}
+function render(){let q=$('#q').value.trim().toLowerCase(),c=$('select').value
+let rows=items.filter(x=>!!x.sold===!!page&&(!c||x.category===c)&&[x.title,x.sku,x.location,x.size].join(' ').toLowerCase().includes(q))
+if(page)rows.sort((a,b)=>new Date(b.sold)-new Date(a.sold))
+$('.stats').innerHTML='<span>'+(page?'판매':'재고')+' <b>'+rows.length+'벌</b></span><span>'+(page?'판매액':'예정가 합계')+' <b>'+won(rows.reduce((s,x)=>s+Number(x.amount??x.price),0))+'</b></span>'
+$('#list').innerHTML=rows.map((x,i)=>`<article class=row><span class=tag>${esc(x.category)}</span><div class=grow><small>${esc(x.sku)}</small><br><b>${esc(x.title)}</b><br><small>사이즈 ${esc(x.size||'미입력')} · ${page?new Date(x.sold).toLocaleDateString('ko-KR')+' 판매':esc(x.location||'위치 미지정')}</small></div><b>${won(x.amount??x.price)}</b>${page?'':'<button data-edit="'+i+'">수정</button>'}<button class=lime data-act="${i}">${page?'재고 복원':'판매 처리'}</button></article>`).join('')||'<section class=empty>표시할 제품이 없습니다.</section>'
+$('#list').onclick=e=>{let {edit,act}=e.target.dataset;if(edit!=null)return show(1,rows[edit]);if(act==null)return
+let x=rows[act],amount=null
+if(page){if(!confirm(x.title+' 제품을 재고로 복원할까요? 판매 기록이 지워집니다.'))return}
+else{let v=prompt('실제 판매가를 원 단위로 입력하세요',x.price);if(v===null)return;if(!/^\d{1,12}$/.test(v.trim()))return alert('숫자만 입력하세요.');amount=Number(v)}
+run(()=>save(x,{amount,sold:page?null:new Date().toISOString()},page?0:2))}}
+async function save(x,data,p){if(x)data.version=x.version+1
+if(demo){if(items.some(y=>y!==x&&y.sku===data.sku))throw Error('중복 관리번호입니다.')
+if(x)Object.assign(x,data);else items.unshift({...data,id:Date.now(),version:1})}
+else{let result=await api(path+(x?'?id=eq.'+x.id+'&version=eq.'+x.version:''),x?'PATCH':'POST',data)
+if(!result.length){await refresh(0);throw Error('다른 기기에서 변경됐습니다. 최신 목록을 확인하세요.')}
+if(x)Object.assign(x,result[0]);else items.unshift(result[0])}show(p)}
+function edit(x){view.innerHTML+='<section><form><h1>제품 '+(x?'수정':'등록')+'</h1>'+['관리번호','제품명','사이즈','보관 위치','판매 예정가 (원)'].map((t,i)=>{let k=['sku','title','size','location','price'][i];return `<label>${t}<input name="${k}" maxlength=120 value="${esc(x?.[k])}" ${i===4?'type=number min=0 max=999999999999 required':i<2?'required':''}></label>`}).join('')+'<label>분류<select name=category>'+options+'</select></label><button class=primary>저장</button> <button type=button id=cancel>취소</button></form></section>'
+if(x)$('select').value=x.category;$('#cancel').onclick=()=>show(0)
+$('form').onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target));data.price=Number(data.price);data.sku=data.sku.trim();data.title=data.title.trim();if(!data.title||!data.sku)return alert('관리번호와 제품명을 입력하세요.');run(()=>save(x,data,0))}}
+$('#logout').onclick=()=>{if(!busy)login()};login()
+</script></html>
